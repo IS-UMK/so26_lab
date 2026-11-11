@@ -7,7 +7,7 @@ then
       jednostka=B
       if [ $rozmiar -gt 1024 ]
       then
-         jednostka=kB
+         jednostka=KB
          rozmiar=$((rozmiar / 1024 ))
       fi
       if [ $rozmiar -gt 1024 ]
