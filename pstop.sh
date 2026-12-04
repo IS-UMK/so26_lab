@@ -1,13 +1,17 @@
 #!/bin/bash
-#
-#
-LC_ALL=C
+
+dane=$(ps -eo user,uid,pmem,pcpu,comm  | sed 1d  )
+cmd="sort -k $sort_key -n -r"
 declare -A tpc tcpu tmem
 
-cmd='sort -k 3 -n -r'
-dane=$(ps -eo user,uid,pmem,pcpu,comm  | sed 1d  )
+export LC_ALL=C
 
-# echo "${dane}"
+while getopts ":f:" opt; do
+  case $opt in
+    f) dane=$(sed 1d "$OPTARG")  ;;
+    *) echo "Invalid option: -$OPTARG" ;;
+  esac
+done
 
 while read name uid pmem pcpu comm
 do
